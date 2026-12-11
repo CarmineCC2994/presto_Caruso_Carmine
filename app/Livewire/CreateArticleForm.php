@@ -6,9 +6,12 @@ use App\Models\Article;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 class CreateArticleForm extends Component
 {
+    use WithFileUploads;
+
     #[Validate('required|min:5')]
     public $title;
 
@@ -21,7 +24,33 @@ class CreateArticleForm extends Component
     #[Validate('required')]
     public $category;
 
+    public $images = [];
+    public $temporary_images;
+
     public $article;
+
+    public function updatedTemporaryImages()
+    {
+        if ($this->validate([
+            'temporary_images.*' => 'image|max:1024',
+            'temporary_images' => 'max:6',
+        ])) {
+            foreach ($this->temporary_images as $image) {
+                if (count($this->images) < 6) {
+                    $this->images[] = $image;
+                }
+            }
+            $this->temporary_images = null;
+        }
+    }
+
+    public function removeImage($key)
+    {
+        if (in_array($key, array_keys($this->images))) {
+            unset($this->images[$key]);
+            $this->images = array_values($this->images);
+        }
+    }
 
     protected function cleanForm()
     {
@@ -29,6 +58,8 @@ class CreateArticleForm extends Component
         $this->description = '';
         $this->category = '';
         $this->price = '';
+        $this->images = [];
+        $this->temporary_images = null;
     }
 
     public function save()
@@ -42,6 +73,15 @@ class CreateArticleForm extends Component
             'category_id' => $this->category,
             'user_id' => Auth::id(),
         ]);
+
+        if (count($this->images) > 0) {
+            foreach ($this->images as $image) {
+                $path = $image->store('articles', 'public');
+                $this->article->images()->create([
+                    'path' => $path,
+                ]);
+            }
+        }
 
         session()->flash('success', 'Articolo creato correttamente');
 
