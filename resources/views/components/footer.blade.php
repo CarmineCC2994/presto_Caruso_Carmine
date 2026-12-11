@@ -4,7 +4,7 @@
   <section class="d-flex justify-content-center justify-content-lg-between p-4 border-bottom">
     <!-- Left -->
     <div class="me-5 d-none d-lg-block">
-      <span>Get connected with us on social networks:</span>
+      <span>{{ __('ui.socialNetworks') }}</span>
     </div>
     <!-- Left -->
 
@@ -42,11 +42,10 @@
         <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
           <!-- Content -->
           <h6 class="text-uppercase fw-bold mb-4">
-            <i class="fas fa-gem me-3"></i>Company name
+            <i class="fas fa-gem me-3"></i>Presto.it
           </h6>
           <p>
-            Here you can use rows and columns to organize your footer content. Lorem ipsum
-            dolor sit amet, consectetur adipisicing elit.
+            {{ __('ui.footerDescription') }}
           </p>
         </div>
         <!-- Grid column -->
@@ -55,7 +54,7 @@
         <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
           <!-- Links -->
           <h6 class="text-uppercase fw-bold mb-4">
-            Products
+            {{ __('ui.products') }}
           </h6>
           <p>
             <a href="#!" class="text-reset">Angular</a>
@@ -76,19 +75,19 @@
         <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
           <!-- Links -->
           <h6 class="text-uppercase fw-bold mb-4">
-            Useful links
+            {{ __('ui.usefulLinks') }}
           </h6>
           <p>
-            <a href="#!" class="text-reset">Pricing</a>
+            <a href="#!" class="text-reset">{{ __('ui.pricing') }}</a>
           </p>
           <p>
-            <a href="#!" class="text-reset">Settings</a>
+            <a href="#!" class="text-reset">{{ __('ui.settings') }}</a>
           </p>
           <p>
-            <a href="#!" class="text-reset">Orders</a>
+            <a href="#!" class="text-reset">{{ __('ui.orders') }}</a>
           </p>
           <p>
-            <a href="#!" class="text-reset">Help</a>
+            <a href="#!" class="text-reset">{{ __('ui.help') }}</a>
           </p>
         </div>
         <!-- Grid column -->
@@ -96,7 +95,7 @@
         <!-- Grid column -->
         <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
           <!-- Links -->
-          <h6 class="text-uppercase fw-bold mb-4">Contact</h6>
+          <h6 class="text-uppercase fw-bold mb-4">{{ __('ui.contact') }}</h6>
           <p><i class="fas fa-home me-3"></i> New York, NY 10012, US</p>
           <p>
             <i class="fas fa-envelope me-3"></i>
@@ -108,9 +107,9 @@
         <!-- Grid column -->
 
         <div class="col-md-4 offset-md-1 mb-3 text-center">
-          <h5>Vuoi diventare revisore?</h5>
-          <p>Cliccando il bottone sottostante farai richiesta al nostro admin</p>
-          <a href="{{ route('become.revisor') }}" class="btn btn-success">Diventa revisore</a>
+          <h5>{{ __('ui.becomeRevisorTitle') }}</h5>
+          <p>{{ __('ui.becomeRevisorText') }}</p>
+          <a href="{{ route('become.revisor') }}" class="btn btn-success">{{ __('ui.becomeRevisorBtn') }}</a>
         </div>
       </div>
       <!-- Grid row -->
