@@ -8,6 +8,16 @@
                         <a class="btn btn-dark" href="{{ route('create.article') }}">Pubblica un articolo</a>
                     @endauth
                 </div>
+                @if (session()->has('errorMessage'))
+                    <div class="alert alert-danger text-center shadow rounded w-50 mx-auto">
+                        {{ session('errorMessage') }}
+                    </div>
+                @endif
+                @if (session()->has('message'))
+                    <div class="alert alert-success text-center shadow rounded w-50 mx-auto">
+                        {{ session('message') }}
+                    </div>
+                @endif
             </div>
         </div>
     </div>
