@@ -12,7 +12,7 @@
                         <div class="carousel-inner">
                             @foreach ($article->images as $key => $image)
                                 <div class="carousel-item @if ($loop->first) active @endif">
-                                    <img src="{{ Storage::url($image->path) }}"
+                                    <img src="{{ $image->getUrl(300, 300) }}"
                                          class="d-block w-100 rounded shadow"
                                          alt="{{ __('ui.articleImageAlt') }} {{ $key + 1 }} - {{ $article->title }}">
                                 </div>

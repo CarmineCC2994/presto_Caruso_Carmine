@@ -2,8 +2,10 @@
 
 namespace App\Livewire;
 
+use App\Jobs\ResizeImage;
 use App\Models\Article;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -76,11 +78,13 @@ class CreateArticleForm extends Component
 
         if (count($this->images) > 0) {
             foreach ($this->images as $image) {
-                $path = $image->store('articles', 'public');
-                $this->article->images()->create([
-                    'path' => $path,
+                $newFileName = "articles/{$this->article->id}";
+                $newImage = $this->article->images()->create([
+                    'path' => $image->store($newFileName, 'public'),
                 ]);
+                dispatch(new ResizeImage($newImage->path, 300, 300));
             }
+            File::deleteDirectory(storage_path('/app/livewire-tmp'));
         }
 
         session()->flash('success', 'Articolo creato correttamente');
