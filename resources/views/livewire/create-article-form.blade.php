@@ -6,7 +6,7 @@
     @endif
 
     <div class="mb-3">
-        <label for="title" class="form-label">Titolo</label>
+        <label for="title" class="form-label">{{ __('ui.title') }}</label>
         <input type="text"
                id="title"
                wire:model.blur="title"
@@ -17,7 +17,7 @@
     </div>
 
     <div class="mb-3">
-        <label for="description" class="form-label">Descrizione</label>
+        <label for="description" class="form-label">{{ __('ui.description') }}</label>
         <textarea id="description"
                   rows="4"
                   wire:model.blur="description"
@@ -28,7 +28,7 @@
     </div>
 
     <div class="mb-3">
-        <label for="price" class="form-label">Prezzo</label>
+        <label for="price" class="form-label">{{ __('ui.price') }}</label>
         <input type="number"
                step="0.01"
                id="price"
@@ -40,13 +40,13 @@
     </div>
 
     <div class="mb-3">
-        <label for="category" class="form-label">Categoria</label>
+        <label for="category" class="form-label">{{ __('ui.category') }}</label>
         <select id="category"
                 wire:model="category"
                 class="form-select shadow @error('category') is-invalid @enderror">
-            <option value="" selected disabled>Seleziona una categoria</option>
+            <option value="" selected disabled>{{ __('ui.select_category') }}</option>
             @foreach ($categories as $categoryItem)
-                <option value="{{ $categoryItem->id }}">{{ $categoryItem->name }}</option>
+                <option value="{{ $categoryItem->id }}">{{ __("ui.$categoryItem->name") }}</option>
             @endforeach
         </select>
         @error('category')
@@ -70,7 +70,7 @@
     @if (!empty($images))
         <div class="row">
             <div class="col-12">
-                <p>Photo preview:</p>
+                <p>{{ __('ui.photo_preview') }}:</p>
                 <div class="row border border-4 border-success rounded shadow py-4">
                     @foreach ($images as $key => $image)
                         <div class="col d-flex flex-column align-items-center my-3">
@@ -91,7 +91,7 @@
 
     <div class="d-flex justify-content-center mt-4">
         <button type="submit" class="btn btn-primary px-4">
-            Pubblica
+            {{ __('ui.publish') }}
         </button>
     </div>
 </form>

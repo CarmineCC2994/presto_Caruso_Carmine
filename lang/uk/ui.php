@@ -55,14 +55,14 @@ return [
     'becomeRevisorBtn' => 'Become a revisor',
 
     // Categories 
-    'Elettronica' => 'Electronics',
+   'Elettronica' => 'Electronics',
     'Abbigliamento' => 'Clothing',
-    'Salute e benessere' => 'Health and wellness',
-    'Casa e cucina' => 'Home and kitchen',
+    'Salute e Bellezza' => 'Health and beauty',
+    'Casa e Giardinaggio' => 'Home and gardening',
     'Giocattoli' => 'Toys',
     'Sport' => 'Sports',
-    'Animali domestici' => 'Pets',
-    'Libri e riviste' => 'Books and magazines',
+    'Animali Domestici' => 'Pets',
+    'Libri e Riviste' => 'Books and magazines',
     'Accessori' => 'Accessories',
     'Motori' => 'Motors',
 
