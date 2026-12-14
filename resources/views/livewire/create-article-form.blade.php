@@ -44,7 +44,7 @@
         <select id="category"
                 wire:model="category"
                 class="form-select shadow @error('category') is-invalid @enderror">
-            <option value="" selected disabled>{{ __('ui.select_category') }}</option>
+            <option value="" selected disabled>{{ __('ui.selectCategory') }}</option>
             @foreach ($categories as $categoryItem)
                 <option value="{{ $categoryItem->id }}">{{ __("ui.$categoryItem->name") }}</option>
             @endforeach

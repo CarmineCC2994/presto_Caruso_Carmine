@@ -25,6 +25,8 @@ return [
     'description' => 'Descripción',
     'price' => 'Precio',
     'selectCategory' => 'Selecciona una categoría',
+    'photo_preview' => 'Vista previa de fotos',
+    'publish' => 'Publicar',
 
     // Zona revisor
     'revisorDashboard' => 'Panel de revisor',
@@ -54,8 +56,8 @@ return [
     'becomeRevisorText' => 'Al hacer clic en el botón de abajo enviarás una solicitud a nuestro administrador',
     'becomeRevisorBtn' => 'Convertirse en revisor',
 
-    // Categorías 
-   'Elettronica' => 'Electrónica',
+    // Categorías
+    'Elettronica' => 'Electrónica',
     'Abbigliamento' => 'Ropa',
     'Salute e Bellezza' => 'Salud y belleza',
     'Casa e Giardinaggio' => 'Hogar y jardinería',
@@ -67,7 +69,7 @@ return [
     'Motori' => 'Motor',
 
     'searchResultsFor' => 'Resultados de búsqueda para',
-'noSearchResults' => 'Ningún artículo coincide con tu búsqueda',
+    'noSearchResults' => 'Ningún artículo coincide con tu búsqueda',
 
-'articleDetailTitle' => 'Detalle del artículo',
+    'articleDetailTitle' => 'Detalle del artículo',
 ];

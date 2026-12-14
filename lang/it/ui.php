@@ -25,6 +25,8 @@ return [
     'description' => 'Descrizione',
     'price' => 'Prezzo',
     'selectCategory' => 'Seleziona una categoria',
+    'photo_preview' => 'Anteprima foto',
+    'publish' => 'Pubblica',
 
     // Zona revisore
     'revisorDashboard' => 'Revisor dashboard',
@@ -54,20 +56,20 @@ return [
     'becomeRevisorText' => 'Cliccando il bottone sottostante farai richiesta al nostro admin',
     'becomeRevisorBtn' => 'Diventa revisore',
 
-    // Categorie 
+    // Categorie
     'Elettronica' => 'Elettronica',
     'Abbigliamento' => 'Abbigliamento',
-    'Salute e benessere' => 'Salute e benessere',
-    'Casa e cucina' => 'Casa e cucina',
+    'Salute e Bellezza' => 'Salute e Bellezza',
+    'Casa e Giardinaggio' => 'Casa e Giardinaggio',
     'Giocattoli' => 'Giocattoli',
     'Sport' => 'Sport',
-    'Animali domestici' => 'Animali domestici',
-    'Libri e riviste' => 'Libri e riviste',
+    'Animali Domestici' => 'Animali Domestici',
+    'Libri e Riviste' => 'Libri e Riviste',
     'Accessori' => 'Accessori',
     'Motori' => 'Motori',
 
     'searchResultsFor' => 'Risultati per la ricerca',
-'noSearchResults' => 'Nessun articolo corrisponde alla tua ricerca',
+    'noSearchResults' => 'Nessun articolo corrisponde alla tua ricerca',
 
-'articleDetailTitle' => "Dettaglio dell'articolo",
+    'articleDetailTitle' => "Dettaglio dell'articolo",
 ];

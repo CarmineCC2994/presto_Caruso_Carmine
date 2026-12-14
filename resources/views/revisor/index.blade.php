@@ -22,10 +22,63 @@
                     <div class="row justify-content-center">
                         @if ($article_to_check->images->count())
                             @foreach ($article_to_check->images as $key => $image)
-                                <div class="col-6 col-md-4 mb-4 text-center">
-                                    <img src="{{ $image->getUrl(300, 300) }}"
-                                         class="img-fluid rounded shadow"
-                                         alt="{{ __('ui.articleImageAlt') }} {{ $key + 1 }} - {{ $article_to_check->title }}">
+                                <div class="col-12 mb-4">
+                                    <div class="card mb-3">
+                                        <div class="row g-0">
+                                            <div class="col-md-4">
+                                                <img src="{{ $image->getUrl(300, 300) }}"
+                                                     class="img-fluid rounded-start"
+                                                     alt="{{ __('ui.articleImageAlt') }} {{ $key + 1 }} - {{ $article_to_check->title }}">
+                                            </div>
+                                            <div class="col-md-4 ps-3">
+                                                <div class="card-body">
+                                                    <h5 class="card-title">Labels</h5>
+                                                    @if ($image->labels)
+                                                        @foreach ($image->labels as $label)
+                                                            #{{ $label }},
+                                                        @endforeach
+                                                    @else
+                                                        <p class="fst-italic">No labels</p>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4 ps-3">
+                                                <div class="card-body">
+                                                    <h5 class="card-title">Ratings</h5>
+                                                    <div class="row justify-content-center my-2">
+                                                        <div class="col-2">
+                                                            <div class="text-center mx-auto {{ $image->adult }}"></div>
+                                                        </div>
+                                                        <div class="col-10 text-start">adult</div>
+                                                    </div>
+                                                    <div class="row justify-content-center my-2">
+                                                        <div class="col-2">
+                                                            <div class="text-center mx-auto {{ $image->violence }}"></div>
+                                                        </div>
+                                                        <div class="col-10 text-start">violence</div>
+                                                    </div>
+                                                    <div class="row justify-content-center my-2">
+                                                        <div class="col-2">
+                                                            <div class="text-center mx-auto {{ $image->spoof }}"></div>
+                                                        </div>
+                                                        <div class="col-10 text-start">spoof</div>
+                                                    </div>
+                                                    <div class="row justify-content-center my-2">
+                                                        <div class="col-2">
+                                                            <div class="text-center mx-auto {{ $image->racy }}"></div>
+                                                        </div>
+                                                        <div class="col-10 text-start">racy</div>
+                                                    </div>
+                                                    <div class="row justify-content-center my-2">
+                                                        <div class="col-2">
+                                                            <div class="text-center mx-auto {{ $image->medical }}"></div>
+                                                        </div>
+                                                        <div class="col-10 text-start">medical</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             @endforeach
                         @else
