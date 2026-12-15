@@ -1,5 +1,5 @@
 <x-layout>
-    <div class="container-fluid">
+    <div class="container-fluid hero-section2">
         <div class="row height-custom justify-content-center align-items-center text-center">
             <div class="col-12">
                 <h1 class="display-1">{{ __('ui.allArticles') }}</h1>
@@ -7,7 +7,7 @@
         </div>
         <div class="row height-custom justify-content-center align-items-center py-5">
             @forelse ($articles as $article)
-                <div class="col-12 col-md-3">
+                <div class="col-12 col-md-3 mb-4">
                     <x-card :article="$article" />
                 </div>
             @empty
@@ -19,7 +19,7 @@
             @endforelse
         </div>
     </div>
-    <div class="d-flex justify-content-center">
+    <div class="d-flex justify-content-center my-4">
         <div>
             {{ $articles->links() }}
         </div>

@@ -120,7 +120,7 @@
                     <h1 class="fst-italic display-4">
                         {{ __('ui.noArticlesToReview') }}
                     </h1>
-                    <a href="{{ route('homepage') }}" class="mt-5 btn btn-success">{{ __('ui.backToHomepage') }}</a>
+                    <a href="{{ route('homepage') }}" class="mt-5 btn btn-brown px-4 py-2">{{ __('ui.backToHomepage') }}</a>
                 </div>
             </div>
         @endif

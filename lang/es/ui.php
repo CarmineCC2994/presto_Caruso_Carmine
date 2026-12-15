@@ -74,4 +74,11 @@ return [
     'noSearchResults' => 'Ningún artículo coincide con tu búsqueda',
 
     'articleDetailTitle' => 'Detalle del artículo',
+
+   'revisorRequestSent' => '¡Felicidades, has solicitado convertirte en revisor!',
+    'articleAccepted' => 'Has aceptado el artículo :title',
+    'articleRejected' => 'Has rechazado el artículo :title',
+    'heroSubtitle' => 'El mercado de anuncios rápidos, seguros y cerca de ti',
+    'latestArticles' => 'Últimos anuncios',
+    'noArticlesSubtitle' => '¡Vuelve más tarde o publica tú el primer anuncio!',
 ];

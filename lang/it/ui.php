@@ -75,4 +75,11 @@ return [
 
     'articlesOfCategory' => 'Articoli della categoria',
     'noArticlesInCategory' => 'Non sono ancora stati creati articoli per questa categoria!',
+
+    'revisorRequestSent' => 'Complimenti, hai richiesto di diventare revisore',
+    'articleAccepted' => "Hai accettato l'articolo :title",
+    'articleRejected' => "Hai rifiutato l'articolo :title",
+    'heroSubtitle' => 'Il mercato degli annunci veloci, sicuri e vicini a te',
+    'latestArticles' => 'Ultimi Annunci',
+    'noArticlesSubtitle' => 'Torna a trovarci più tardi o inserisci tu il primo annuncio!',
 ];

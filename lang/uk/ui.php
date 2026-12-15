@@ -74,4 +74,11 @@ return [
     'noSearchResults' => 'No articles match your search',
 
     'articleDetailTitle' => 'Article detail',
+
+    'revisorRequestSent' => 'Congratulations, you have requested to become a revisor',
+    'articleAccepted' => 'You accepted the article :title',
+    'articleRejected' => 'You rejected the article :title',
+    'heroSubtitle' => 'The marketplace for fast, safe listings near you',
+    'latestArticles' => 'Latest Listings',
+    'noArticlesSubtitle' => 'Check back later or post the first listing yourself!',
 ];
