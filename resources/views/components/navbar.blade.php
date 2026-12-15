@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg bg-body-tertiary shadow">
+<nav class="navbar navbar-expand-lg bg-custom-sand">
     <div class="container-fluid">
         <a class="navbar-brand" href="{{ route('homepage') }}">Presto.it</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
@@ -6,7 +6,7 @@
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav">
+            <ul class="navbar-nav align-items-lg-center">
                 <li class="nav-item">
                     <a class="nav-link" aria-current="page" href="{{ route('homepage') }}">Home</a>
                 </li>
@@ -23,7 +23,7 @@
                             <li>
                                 <a class="dropdown-item text-capitalize"
                                     href="{{ route('byCategory', ['category' => $category]) }}">
-                                    {{ $category->name }}
+                                    {{ $category->name ? __("ui." . $category->name) : __('ui.category') }}
                                 </a>
                             </li>
                             @if (!$loop->last)
@@ -34,8 +34,8 @@
                 </li>
                 @auth
                     @if (Auth::user()->is_revisor)
-                        <li class="nav-item">
-                            <a class="nav-link btn btn-outline-success btn-sm position-relative w-sm-25"
+                        <li class="nav-item ms-lg-2 my-2 my-lg-0">
+                            <a class="btn btn-outline-brown btn-sm position-relative"
                                 href="{{ route('revisor.index') }}">{{ __('ui.revisorZone') }}
                                 <span
                                     class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{{ \App\Models\Article::toBeRevisedCount() }}</span>
@@ -73,7 +73,7 @@
             <form class="d-flex ms-auto" role="search" action="{{ route('article.search') }}" method="GET">
                 <div class="input-group">
                     <input type="search" name="query" class="form-control" placeholder="{{ __('ui.search') }}" aria-label="search">
-                    <button type="submit" class="input-group-text btn btn-outline-success" id="basic-addon2">
+                    <button type="submit" class="btn btn-outline-brown" id="basic-addon2">
                         {{ __('ui.search') }}
                     </button>
                 </div>

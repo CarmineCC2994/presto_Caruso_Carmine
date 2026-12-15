@@ -43,8 +43,7 @@ class FortifyServiceProvider extends ServiceProvider
             return new class implements LoginResponseContract {
                 public function toResponse($request)
                 {
-                    return redirect()->intended(config('fortify.home', '/'))
-                        ->with('success', 'Accesso effettuato con successo!');
+                    return redirect()->intended(config('fortify.home', '/'));
                 }
             };
         });
@@ -53,8 +52,7 @@ class FortifyServiceProvider extends ServiceProvider
             return new class implements RegisterResponseContract {
                 public function toResponse($request)
                 {
-                    return redirect()->intended(config('fortify.home', '/'))
-                        ->with('success', 'Registrazione completata con successo!');
+                    return redirect()->intended(config('fortify.home', '/'));
                 }
             };
         });

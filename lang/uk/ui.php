@@ -16,6 +16,8 @@ return [
     // Homepage and article cards
     'publishArticle' => 'Publish an article',
     'noArticles' => 'No articles have been created yet',
+    'articlesOfCategory' => 'Articles in category',
+    'noArticlesInCategory' => 'No articles have been created for this category yet!',
     'detail' => 'Detail',
     'category' => 'Category',
     'articleImageAlt' => 'Article image',

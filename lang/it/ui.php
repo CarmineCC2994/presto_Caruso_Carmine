@@ -72,4 +72,7 @@ return [
     'noSearchResults' => 'Nessun articolo corrisponde alla tua ricerca',
 
     'articleDetailTitle' => "Dettaglio dell'articolo",
+
+    'articlesOfCategory' => 'Articoli della categoria',
+    'noArticlesInCategory' => 'Non sono ancora stati creati articoli per questa categoria!',
 ];

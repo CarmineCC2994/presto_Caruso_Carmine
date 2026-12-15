@@ -16,6 +16,8 @@ return [
     // Homepage y tarjetas de artículos
     'publishArticle' => 'Publicar un artículo',
     'noArticles' => 'Todavía no se han creado artículos',
+    'articlesOfCategory' => 'Artículos de la categoría',
+    'noArticlesInCategory' => '¡Aún no se han creado artículos para esta categoría!',
     'detail' => 'Detalle',
     'category' => 'Categoría',
     'articleImageAlt' => 'Imagen del artículo',

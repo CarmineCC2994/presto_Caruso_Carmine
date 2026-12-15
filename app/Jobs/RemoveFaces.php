@@ -36,12 +36,23 @@ class RemoveFaces implements ShouldQueue
             return;
         }
 
-       
         $srcPath = Storage::disk('public')->path($i->path);
 
         if (!file_exists($srcPath)) {
             return;
         }
+
+        $credentialsPath = base_path(env('GOOGLE_APPLICATION_CREDENTIALS', 'google_credential.json'));
+
+        if (!file_exists($credentialsPath)) {
+            $credentialsPath = env('GOOGLE_APPLICATION_CREDENTIALS');
+        }
+
+        if (!$credentialsPath || !file_exists($credentialsPath)) {
+            throw new \RuntimeException('File credenziali Google Cloud Vision non trovato: ' . $credentialsPath);
+        }
+
+        putenv('GOOGLE_APPLICATION_CREDENTIALS=' . $credentialsPath);
 
         $imageContent = file_get_contents($srcPath);
 
@@ -55,7 +66,9 @@ class RemoveFaces implements ShouldQueue
         $batchRequest = (new BatchAnnotateImagesRequest())
             ->setRequests([$request]);
 
-        $imageAnnotator = new ImageAnnotatorClient();
+        $imageAnnotator = new ImageAnnotatorClient([
+            'credentials' => $credentialsPath,
+        ]);
 
         try {
             $response = $imageAnnotator->batchAnnotateImages($batchRequest);
@@ -71,8 +84,7 @@ class RemoveFaces implements ShouldQueue
                 return;
             }
 
-         
-           $censorshipImagePath = resource_path('img/smile.png');
+            $censorshipImagePath = resource_path('img/smile.png');
 
             if (!file_exists($censorshipImagePath)) {
                 return;
